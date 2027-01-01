@@ -1,12 +1,15 @@
 import React, { useState } from "react";
 import ReactDOM from "react-dom/client";
-import "./index.css";
-import App, { PinScreen, SESSION_KEY } from "./App";
+import "@fontsource-variable/assistant";
+import "./styles.css";
+import App, { applyTheme, loadState } from "./App";
+import { PinScreen, SESSION_KEY } from "./PinScreen";
+
+applyTheme(loadState().theme);
 
 function AppGate() {
   const [authed, setAuthed] = useState(() => !!sessionStorage.getItem(SESSION_KEY));
-  if (!authed) return <PinScreen onAuth={() => setAuthed(true)} />;
-  return <App />;
+  return <><div className="safe" />{authed ? <App /> : <PinScreen onAuth={() => setAuthed(true)} />}</>;
 }
 
 ReactDOM.createRoot(document.getElementById("root")).render(

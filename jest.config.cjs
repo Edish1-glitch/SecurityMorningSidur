@@ -11,6 +11,6 @@ module.exports = {
   // Test file patterns
   testMatch: ['**/__tests__/**/*.test.[jt]s?(x)', '**/?(*.)+(spec|test).[jt]s?(x)'],
 
-  // Collect coverage from the scheduling logic in App.jsx
-  collectCoverageFrom: ['src/App.jsx'],
+  // Collect coverage from the pure logic
+  collectCoverageFrom: ['src/scheduling.js', 'src/shift.js', 'api/**/*.js'],
 };

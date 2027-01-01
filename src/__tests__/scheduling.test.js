@@ -1,5 +1,5 @@
 /**
- * Jest tests for the scheduling algorithm in App.jsx.
+ * Jest tests for the scheduling algorithm in scheduling.js.
  *
  * Coverage:
  *  - cicoLimit()     — CICO assignment caps per guard level/type
@@ -10,11 +10,11 @@
  * `npm test` gives the same signal as running the Node scripts directly.
  */
 
-import { generate, validateSched, cicoLimit } from '../App.jsx';
+import { generate, validateSched, cicoLimit } from '../scheduling.js';
 
 // ─── Shared helpers ────────────────────────────────────────────────────────────
 
-/** Build a minimal guard object (same shape used throughout App.jsx) */
+/** Build a minimal guard object (same shape used throughout the app) */
 const mk = (level, { isGate = false, isDouble = false, name = '' } = {}) => ({
   name,
   level,
