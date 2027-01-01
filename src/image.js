@@ -67,5 +67,7 @@ export async function drawImage(sched, guards, dateText) {
       txt(SL[s], col(i) + cw / 2, y + RH / 2 + 1, 32, 800, c[s][1]);
     });
   });
+  // Deliberately faint copyright line
+  txt("© כל הזכויות שמורות ל-GOAT", W / 2, H - 20, 20, 600, "#c3cbd8");
   return cv;
 }
