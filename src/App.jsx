@@ -212,10 +212,11 @@ function Tour({ done }) {
   const [i, setI] = useState(0),
     [b, setB] = useState(null),
     [sel, h, p] = STEPS[i];
+  // Measure on every render: rows above the target can appear while the tour is open
   useLayoutEffect(() => {
     const r = document.querySelector(sel)?.getBoundingClientRect();
-    r && setB(r);
-  }, [i]);
+    if (r && (!b || r.top !== b.top || r.left !== b.left || r.height !== b.height || r.width !== b.width)) setB(r);
+  });
   if (!b) return null;
   const low = b.top + b.height / 2 > innerHeight / 2;
   return (
