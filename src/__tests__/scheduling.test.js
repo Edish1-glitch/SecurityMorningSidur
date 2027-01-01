@@ -455,7 +455,7 @@ describe('generate — shortage mode (חוסר)', () => {
     },
     {
       name: '1 אחמ"ש + 2 ותיק + חדש + שוער · אחמ"ש נעדר',
-      guards: [mk('strong'), mk('strong'), mk('mid', { isGate: true })],
+      guards: [mk('strong'), mk('strong'), mk('mid'), mk('mid', { isGate: true })],
       cfg: { gateDown: false, cicoDown: false, isShortage: true },
     },
     {
